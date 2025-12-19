@@ -56,7 +56,7 @@ def event_search_by_year(library: Library) -> None:
 
 def event_get_nonex_isbn(library: Library) -> None:
     """Ивент на получение книги по несуществуюшему isbn"""
-    fake_isbn = random.randint(10000000, 20000000)
+    fake_isbn = random.randint(1000000000, 2000000000)
     book = library.search_by_isbn(fake_isbn)
     print(f"Поиск по несуществующему isbn {fake_isbn}: {book}")
 
@@ -78,19 +78,18 @@ EVENT_NAMES_TO_FUNCTIONS = {
 }
 
 
-def run_simulation(steps: int = 20, seed: int = None) -> None:
+def run_simulation(steps: int = 20, seed: int | str = None) -> None:
     """Основная функция запускающая симуляцию"""
     if seed is not None:
         random.seed(seed)
     library = Library()
     print("Simulation start")
-    for step in range(steps):
+    for step in range(1, steps):
         event = random.choice(EVENTS)
         print(f"step {step + 1}: event = {event}\n")
 
         EVENT_NAMES_TO_FUNCTIONS[event](library)
         print(f"library after event: {library}\n")
-
 
 
 

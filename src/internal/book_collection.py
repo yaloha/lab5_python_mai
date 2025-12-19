@@ -1,9 +1,9 @@
 from .books import Book
 
 class BookCollection:
-    def __init__(self, books: list[Book] = None) -> None:
+    def __init__(self, books: list[Book] = []) -> None:
         """Инициализация коллекции книг"""
-        self._books = books.copy() if books else []
+        self._books = books
 
     def __getitem__(self, item: int | slice) -> "Book | BookCollection":
         """Получение по номеру айтема или слайсу"""
@@ -28,3 +28,9 @@ class BookCollection:
         """Удаляет книгу из коллекции"""
         if book in self._books:
             self._books.remove(book)
+
+    def __eq__(self, other) -> bool:
+        """Сравнение коллекций книг"""
+        if not isinstance(other, BookCollection):
+            return False
+        return self._books == other._books

@@ -71,6 +71,7 @@ class IndexDict:
             if not author_books:
                 del self.author_index[book.author]
 
+
         if book.year in self.year_index:
             year_books = self.year_index[book.year]
             year_books[:] = [b for b in year_books if b.isbn != book.isbn]
@@ -84,3 +85,14 @@ class IndexDict:
                 del self.genre_index[book.genre]
 
         return True
+
+    def __eq__(self, other) -> bool:
+        """Сравнение словарей индексов"""
+        if not isinstance(other, IndexDict):
+            return False
+        return (
+                self.isbn_index is other.isbn_index and
+                self.author_index is other.author_index and
+                self.year_index is other.year_index and
+                self.genre_index is other.genre_index
+        )
